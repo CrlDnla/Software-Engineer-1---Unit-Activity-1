@@ -118,6 +118,14 @@ $userInitial = strtoupper(substr($userName, 0, 1));
             <a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>" href="<?= e($dashboardLink) ?>">
                 <span class="nav-icon">🏠</span> Dashboard
             </a>
+            <a class="nav-link <?= $activePage === 'activities' ? 'active' : '' ?>" href="activities.php">
+                <span class="nav-icon">📘</span> Activities
+            </a>
+            <?php if ($userRole === 'teacher'): ?>
+            <a class="nav-link <?= $activePage === 'submissions' ? 'active' : '' ?>" href="submissions.php">
+                <span class="nav-icon">📥</span> Submissions
+            </a>
+            <?php endif; ?>
             <a class="nav-link <?= $activePage === 'profile' ? 'active' : '' ?>" href="profile.php">
                 <span class="nav-icon">👤</span> My Profile
             </a>
