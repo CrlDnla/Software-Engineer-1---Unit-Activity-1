@@ -7,15 +7,22 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $email = strtolower(trim($_POST['email'] ?? ''));
 $password = $_POST['password'] ?? '';
+$chosenRole = $_POST['role'] ?? 'student';
+
+if (!in_array($chosenRole, ['student', 'teacher'], true)) {
+    $chosenRole = 'student';
+}
+
+$backToLogin = 'login.php?role=' . $chosenRole;
 
 if ($email === '' || $password === '') {
     flash_error('Please enter your email and password.');
-    redirect_to('login.php');
+    redirect_to($backToLogin);
 }
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     flash_error('Please enter a valid email address.');
-    redirect_to('login.php');
+    redirect_to($backToLogin);
 }
 
 try {
@@ -24,12 +31,18 @@ try {
     $user = $stmt->fetch();
 } catch (PDOException $e) {
     flash_error('Something went wrong. Please try again.');
-    redirect_to('login.php');
+    redirect_to($backToLogin);
 }
 
 if (!$user || !password_verify($password, $user['password'])) {
     flash_error('Incorrect email or password.');
-    redirect_to('login.php');
+    redirect_to($backToLogin);
+}
+
+if ($user['role'] !== $chosenRole) {
+    $actual = $user['role'] === 'teacher' ? 'Teacher' : 'Student';
+    flash_error('This is a ' . $actual . ' account. Please choose "' . $actual . '" and try again.');
+    redirect_to('login.php?role=' . $user['role']);
 }
 
 session_regenerate_id(true);
