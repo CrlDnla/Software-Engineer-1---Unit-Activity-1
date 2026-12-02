@@ -4,12 +4,11 @@
 
 | Role | Responsibility | Branch | GitHub account |
 |---|---|---|---|
-| Frontend Developer 1 | Login, registration, dashboards, profile, navigation | `feature/frontend-auth-dashboard-profile` | (add username) |
-| Frontend Developer 2 | Activities, submissions, monitoring, grading pages | `feature/frontend-activities-submissions` | (add username) |
-| Backend Developer 1 | Database, authentication, activity processing | `feature/backend-auth-dashboard-activities` | (add username) |
-| Backend Developer 2 | File upload, submissions, grading, feedback | `feature/backend-submissions-monitoring-feedback` | (add username) |
+| Frontend Developer 1 | Login, registration, dashboards, profile, navigation | `feature/frontend-auth-dashboard-profile` | Michael Choresca |
+| Frontend Developer 2 | Activities, submissions, monitoring, grading pages | `feature/frontend-activities-submissions` | JR Ramos and Israh Asuncion |
+| Backend Developer 1 | Database, authentication, activity processing | `feature/backend-auth-dashboard-activities` | Yzee Calipusan and Rey Pamitalan |
+| Backend Developer 2 | File upload, submissions, grading, feedback | `feature/backend-submissions-monitoring-feedback` | Carlo Denila |
 
-Project leads review every pull request.
 
 ## Branch naming
 Use `feature/<area>-<what-it-does>`, all lowercase, with dashes.
